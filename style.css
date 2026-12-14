@@ -54,7 +54,7 @@ h3 { font-size: 1.55rem; margin-block: .55rem .1rem; }
   text-decoration: none;
 }
 .doors { top: 29.7%; }
-.trunk { top: 70.8%; }
+.trunk { top: 76%; }
 .section { border-top: 1px solid var(--line); padding-block: clamp(1.65rem, 4.1vw, 4.1rem); }
 .catalog, .install, .request { display: grid; gap: 1rem; }
 .catalog { grid-template-columns: repeat(3, minmax(0, 1fr)); }
