@@ -1,0 +1,70 @@
+:root {
+  color-scheme: light;
+  --paper: #fcfcfb;
+  --ink: #131313;
+  --red: #c71917;
+  --line: #c9c8c4;
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body { margin: 0; background: var(--paper); color: var(--ink); font: 1rem/1.5 Arial, sans-serif; }
+a { color: inherit; text-underline-offset: .23em; }
+a:hover { color: var(--red); }
+:focus-visible { outline: 3px solid #1856bb; outline-offset: 4px; }
+.wrap { width: min(1240px, calc(100% - 72px)); margin-inline: auto; }
+.header, .footer { display: flex; justify-content: space-between; align-items: center; gap: 1rem 2rem; flex-wrap: wrap; padding-block: 1.15rem; }
+.header { border-bottom: 1px solid var(--line); }
+.brand { font-size: clamp(1.35rem, 3vw, 2.45rem); font-weight: 900; font-style: italic; letter-spacing: -.055em; text-decoration: none; line-height: 1; }
+.brand span, .eyebrow { color: var(--red); }
+nav { display: flex; gap: clamp(.9rem, 3vw, 2.4rem); font-weight: 700; }
+nav a { text-decoration: none; }
+.hero { display: grid; grid-template-columns: 39% 61%; align-items: center; min-height: 620px; padding-block: 1.6rem; }
+.intro { position: relative; z-index: 1; }
+.eyebrow { font-size: .79rem; text-transform: uppercase; letter-spacing: .14em; font-weight: 700; }
+h1, h2, h3, p { margin: 0; }
+h1, h2 { font-weight: 900; letter-spacing: -.065em; line-height: .96; }
+h1 { font-size: clamp(3.1rem, 7.1vw, 6.7rem); margin-block: .2em .26em; }
+h2 { font-size: clamp(2.65rem, 5.8vw, 4.65rem); margin-bottom: .48em; }
+h3 { font-size: 1.55rem; margin-block: .55rem .1rem; }
+.intro > p + .button, .intro > .button { margin-top: 1.3rem; }
+.button { display: inline-block; align-self: start; border: 0; background: var(--red); color: white; font: inherit; font-weight: 700; text-decoration: none; padding: .8rem 1.2rem; cursor: pointer; }
+.button:hover { background: #991512; color: white; }
+.diagram { position: relative; isolation: isolate; display: grid; justify-items: center; background: white; }
+.diagram img { display: block; width: min(64%, 325px); height: auto; mix-blend-mode: multiply; }
+.zone { position: absolute; right: 0; width: 31%; border-bottom: 2px solid var(--red); text-align: right; background: #ffffffeb; font-size: clamp(.95rem, 2vw, 1.5rem); font-weight: 800; text-decoration: none; }
+.zone::before { content: ''; position: absolute; left: 0; bottom: -.31rem; width: .5rem; height: .5rem; border-radius: 50%; background: var(--red); }
+.doors { top: 31%; }
+.trunk { top: 80%; width: 39%; }
+.section { border-top: 1px solid var(--line); padding-block: clamp(1.65rem, 4.1vw, 4.1rem); }
+.catalog, .install, .request { display: grid; gap: 1rem; }
+.catalog { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.catalog img, figure img { width: 100%; height: auto; display: block; object-fit: cover; aspect-ratio: 1.55; }
+.catalog a, .text-link { font-weight: 700; }
+article { scroll-margin-top: 1rem; }
+article:target h3 { color: var(--red); }
+.install { grid-template-columns: 1.35fr 1fr; margin-bottom: 1rem; }
+figure { margin: 0; }
+figure img { aspect-ratio: auto; height: clamp(180px, 30vw, 355px); }
+figcaption, .footer { color: #555; font-size: .88rem; padding-top: .5rem; }
+.request { grid-template-columns: 1fr 1fr; }
+.request p { max-width: 34ch; }
+form { display: grid; gap: .55rem; }
+form .button { justify-self: start; margin-top: .4rem; }
+label { font-weight: 700; }
+input, textarea { font: inherit; width: 100%; border: 1px solid #777; background: white; padding: .66rem; border-radius: 0; }
+textarea { resize: vertical; }
+#preview { padding-top: .5rem; }
+.actions { display: flex; gap: 1rem; flex-wrap: wrap; align-items: center; }
+.actions button { font: inherit; cursor: pointer; }
+.footer { border-top: 1px solid var(--line); padding-block: 1.1rem; }
+@media (max-width: 700px) {
+  .wrap { width: calc(100% - 32px); }
+  .hero { grid-template-columns: 1fr; min-height: auto; gap: 1.5rem; }
+  h1 br { display: none; }
+  .diagram img { width: min(55%, 235px); }
+  .zone { min-height: 44px; display: flex; align-items: center; justify-content: end; }
+  .catalog, .request { grid-template-columns: 1fr; }
+  .catalog article + article { border-top: 1px solid var(--line); padding-top: 1rem; }
+}
+@media (max-width: 450px) { .install { grid-template-columns: 1fr; } }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
