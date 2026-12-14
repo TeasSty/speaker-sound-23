@@ -29,12 +29,32 @@ h3 { font-size: 1.55rem; margin-block: .55rem .1rem; }
 .intro > p + .button, .intro > .button { margin-top: 1.3rem; }
 .button { display: inline-block; align-self: start; border: 0; background: var(--red); color: white; font: inherit; font-weight: 700; text-decoration: none; padding: .8rem 1.2rem; cursor: pointer; }
 .button:hover { background: #991512; color: white; }
-.diagram { position: relative; isolation: isolate; display: grid; justify-items: center; background: white; }
-.diagram img { display: block; width: min(64%, 325px); height: auto; mix-blend-mode: multiply; }
-.zone { position: absolute; right: 0; width: 31%; border-bottom: 2px solid var(--red); text-align: right; background: #ffffffeb; font-size: clamp(.95rem, 2vw, 1.5rem); font-weight: 800; text-decoration: none; }
-.zone::before { content: ''; position: absolute; left: 0; bottom: -.31rem; width: .5rem; height: .5rem; border-radius: 50%; background: var(--red); }
-.doors { top: 31%; }
-.trunk { top: 80%; width: 39%; }
+.diagram {
+  --vehicle-width: min(64%, 325px);
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  justify-items: center;
+  background: white;
+}
+.diagram img { display: block; width: var(--vehicle-width); height: auto; }
+.zone {
+  position: absolute;
+  left: calc(50% + var(--vehicle-width) / 2);
+  right: 0;
+  display: flex;
+  align-items: end;
+  justify-content: end;
+  min-height: 44px;
+  padding-bottom: .15rem;
+  transform: translateY(calc(-100% + 1px));
+  border-bottom: 2px solid #e21818;
+  font-size: clamp(.8rem, 2vw, 1.5rem);
+  font-weight: 800;
+  text-decoration: none;
+}
+.doors { top: 29.7%; }
+.trunk { top: 70.8%; }
 .section { border-top: 1px solid var(--line); padding-block: clamp(1.65rem, 4.1vw, 4.1rem); }
 .catalog, .install, .request { display: grid; gap: 1rem; }
 .catalog { grid-template-columns: repeat(3, minmax(0, 1fr)); }
@@ -61,8 +81,7 @@ textarea { resize: vertical; }
   .wrap { width: calc(100% - 32px); }
   .hero { grid-template-columns: 1fr; min-height: auto; gap: 1.5rem; }
   h1 br { display: none; }
-  .diagram img { width: min(55%, 235px); }
-  .zone { min-height: 44px; display: flex; align-items: center; justify-content: end; }
+  .diagram { --vehicle-width: min(52%, 235px); }
   .catalog, .request { grid-template-columns: 1fr; }
   .catalog article + article { border-top: 1px solid var(--line); padding-top: 1rem; }
 }
